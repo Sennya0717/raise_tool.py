@@ -152,7 +152,7 @@ def clean_raise(exception: Union[Any, None] = None, lasti_move: Union[int, None]
 
     original_excepthook = sys.excepthook
     original_threading_excepthook = threading.excepthook
-    original_async_exception_handler = loop.get_exception_handler()
+    if loop: original_async_exception_handler = loop.get_exception_handler()
     
     if not in_try:
         if not in_sub_thread or (not in_async and original_async_exception_handler is None):
